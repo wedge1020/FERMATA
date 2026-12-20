@@ -1,0 +1,14 @@
+tempo 120
+instrument bass wave=nestri vol=0.35 adsr=0,4,0.7,4
+instrument hat wave=noise vol=0.15 adsr=0,2,0,0 pitch=c8
+instrument fork wave=square vol=0.25 adsr=0,3,0.5,5
+instrument kettle wave=nestri vol=0.45 adsr=0,6,0.2,8 pitch=c3
+song stage loop
+1: @bass o2 l4 [c g a e]4
+2: @hat l8 [c r c r]8
+3: @fork o4 l8 [e g a g e c d e]4
+4: @kettle l4 [c r c r]8
+end
+sfx hit
+1: @fork o5 l16 c >g
+end
