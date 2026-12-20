@@ -12,3 +12,13 @@ end
 sfx hit
 1: @fork o5 l16 c >g
 end
+sfx slam
+1: @kettle o2 l16 c
+end
+sfx hurt
+1: @fork o5 l16 g e c
+end
+sfx unlock
+1: @fork o5 l8 c e g >c
+2: @kettle o3 l8 c r g r
+end

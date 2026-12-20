@@ -7,15 +7,22 @@ Vircon32, written in C# with `v32cs` and V32SYNTH.
 
 The  first playable  slice  contains one  Percussion  Clocktower room,  a
 tuxedoed  stagehand,  jumping and  platforms,  a  swinging hazard,  three
-brittle stones, and two weapons:
+brittle stones, and Timpani Titan:
 
-- **Tuning Fork** breaks a nearby stone with a short spark swipe.
+- **Tuning Fork** breaks the stones powering Titan's shield, then damages
+  the exposed boss with short spark swipes.
 
-- **Kettle Slam** breaks stones around the player with a floor shockwave;
-  use it in the air for a fast downward slam.
+- **Timpani Titan** cycles  through a targeted overhead  slam, a jumpable
+  floor shockwave, and  staggered falling debris A sharp  `>` marks heavy
+  impacts; wavy `~ ~` lines warn of the shockwave.
 
-Break all three stones and reach the right side to finish the room. Start
-ends the slice and prints a summary.
+- **Kettle  Slam** is  locked at  the start.  Defeating Titan  awards and
+  equips it,  unmuting its  instrument stem.  Its floor  shockwave breaks
+  nearby stones, and using it in the air gives a fast downward slam.
+
+Break all three stones, defeat Titan,  and reach the right exit to finish
+the room. Start ends the slice and prints a summary. L or R swaps weapons
+only after Kettle Slam is unlocked.
 
 ## Controls
 
@@ -24,7 +31,7 @@ ends the slice and prints a summary.
 | Left / Right | Move |
 | A | Jump |
 | X | Use the equipped weapon |
-| L or R | Swap weapon |
+| L or R | Swap weapon after unlocking Kettle Slam |
 | Start | End the slice |
 
 ## Build
@@ -47,9 +54,10 @@ those generated files.
 
 `stage.tone` is one looping arrangement,  not one arrangement per weapon.
 Voices 1 and 2  carry the continuing bass and percussion.  Voice 3 is the
-Tuning Fork  stem and voice 4  is the Kettle Slam  stem. Swapping weapons
-calls `Synth.VolumeVoice` to mute one stem and unmute the other while the
-song continues from its current position.
+Tuning Fork  stem and  voice 4 is  the Kettle Slam  stem. Voice  4 begins
+muted;  defeating Titan  unlocks  Kettle Slam  and  unmutes it.  Swapping
+weapons calls `Synth.VolumeVoice`  to mute one stem and  unmute the other
+while the song continues from its current position.
 
 The graphics are drawn from small  rectangles for this slice, keeping the
 prototype text-only and  easy to build. Later stages can  move to texture
@@ -58,6 +66,6 @@ regions and `Video.DrawTiles` without changing the audio model.
 ## Smoke test
 
 After building the cartridge,  run `python3 tests/smoke.py` with `v32sim`
-on `PATH`  (or set `V32SIM`). The  test completes the room  with scripted
-input  and  checks  the  Start exit.  `FERMATA_CART`  names  a  different
-cartridge path when needed.
+on `PATH` (or set `V32SIM`). The  tests cover the boss defeat and unlock,
+locked weapon  swapping, airborne  slam, and damage  from all  three boss
+attacks. `FERMATA_CART` names a different cartridge path when needed.

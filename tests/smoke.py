@@ -11,6 +11,11 @@ CART = Path(os.environ.get("FERMATA_CART", "bin/Fermata.v32"))
 if not CART.is_absolute():
     CART = ROOT / CART
 
+UNLOCK = (
+    "RIGHT@5-55,X@60,RIGHT@65-85,X@90,RIGHT@95-110,X@115,"
+    "RIGHT@120-170,X@175,X@188,X@201,X@214,X@227,X@240"
+)
+
 
 def run(input_script, frames):
     with tempfile.TemporaryDirectory(prefix="fermata-smoke-") as work:
@@ -30,15 +35,39 @@ def expect(output, text):
         raise RuntimeError(f"missing expected output: {text}")
 
 
+def expect_summary(output, first, second):
+    expect(output, "FERMATA slice: " + first)
+    expect(output, second)
+
+
 def main():
     if not CART.is_file():
         raise RuntimeError(f"cartridge not found: {CART}; build it first or set FERMATA_CART")
-    play = run("RIGHT@5-55,X@60,R@65,X@70,RIGHT@75-105,X@110,RIGHT@115-195", 240)
-    expect(play, "FERMATA slice: stones 3/3 hits 0 weapon 1 music True")
-    start = run("START@50", 100)
-    expect(start, "FERMATA slice: stones 0/3 hits 0 weapon 0 music True")
-    air_slam = run("RIGHT@5-55,R@56,A@60,X@65,START@100", 140)
-    expect(air_slam, "FERMATA slice: stones 1/3 hits 0 weapon 1 music True")
+
+    play = run(UNLOCK + ",RIGHT@245-285", 320)
+    expect_summary(play, "stones 3/3 boss 0 hits 0",
+                   "attacks 1 slams 0 weapon 1 unlocked True music True")
+
+    start = run("R@20,START@50", 100)
+    expect_summary(start, "stones 0/3 boss 6 hits 0",
+                   "attacks 0 slams 0 weapon 0 unlocked False music True")
+
+    air_slam = run(UNLOCK + ",A@250,X@255,RIGHT@270-310", 350)
+    expect_summary(air_slam, "stones 3/3 boss 0 hits 0",
+                   "attacks 1 slams 1 weapon 1 unlocked True music True")
+
+    slam = run("RIGHT@30-50,START@260", 300)
+    expect_summary(slam, "stones 0/3 boss 6 hits 1",
+                   "attacks 1 slams 0 weapon 0 unlocked False music True")
+
+    shock = run("START@430", 480)
+    expect_summary(shock, "stones 0/3 boss 6 hits 1",
+                   "attacks 3 slams 0 weapon 0 unlocked False music True")
+
+    debris = run("RIGHT@5-145,RIGHT@430-439,START@550", 600)
+    expect_summary(debris, "stones 0/3 boss 6 hits 2",
+                   "attacks 4 slams 0 weapon 0 unlocked False music True")
+
     print("FERMATA smoke tests passed")
 
 
